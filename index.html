@@ -414,7 +414,7 @@
     @media (pointer: coarse) and (hover: none) and (orientation: landscape) {
       .page-container {
         max-width: 100%;
-        padding: 12px 14px 28px 14px;
+        padding: 64px 14px 28px 14px;
       }
 
       .top-bar {
@@ -431,11 +431,6 @@
 
       .top-title {
         font-size: 16px;
-      }
-
-      /* Leave room only when at the very top */
-      .page-container {
-        padding-top: 64px;
       }
 
       .top-action-row {
@@ -515,8 +510,8 @@
         </div>
 
         <div class="now-playing-meta">
-          <div id="current-title" class="now-playing-title">test</div>
-          <div id="current-creator" class="now-playing-creator">astral7002</div>
+          <div id="current-title" class="now-playing-title">The Windows Adventure (Part 1)</div>
+          <div id="current-creator" class="now-playing-creator">Aqua7002</div>
         </div>
 
         <div class="controls-bar" role="group" aria-label="Custom playback controls">
@@ -556,15 +551,111 @@
     // Add more categories/videos here; Prev/Next only cycles through this list.
     const VIDEO_CATEGORIES = [
       {
-        id: 'featured',
-        name: 'Featured Animations',
+        id: 'twa',
+        name: 'TWA',
         defaultOpen: true,
         videos: [
           {
-            id: 'bbaN1ggqHlI',
-            title: 'test',
-            creator: 'astral7002',
-            url: 'https://youtu.be/bbaN1ggqHlI?si=X4puGGRirz6gZTUy'
+            id: 'UQJ27r-omBM',
+            title: 'The Windows Adventure (Part 1)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/UQJ27r-omBM?si=f7VC1RnJwKOD11na'
+          },
+          {
+            id: 'Wq_TFe9bFSY',
+            title: 'The Windows Adventure (Part 2)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/Wq_TFe9bFSY?si=Gt38XEfGR0HNSe8L'
+          },
+          {
+            id: '8ubYiHpCLN4',
+            title: 'The Windows Adventure (Part 3A)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/8ubYiHpCLN4?si=87C1jdusxAHv1DgE'
+          },
+          {
+            id: 'FUltB-ev_3U',
+            title: 'The Windows Adventure (Part 3B)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/FUltB-ev_3U?si=NigPBruthKEbDXPI'
+          },
+          {
+            id: 'jXgN_py_HEY',
+            title: 'The Windows Adventure (Part 4A)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/jXgN_py_HEY?si=aMLKAzlD3au-513K'
+          },
+          {
+            id: '1QeWuVVkrg0',
+            title: 'The Windows Adventure (Part 4B)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/1QeWuVVkrg0?si=CsMnbTgB9XFaa8Yx'
+          },
+          {
+            id: 'vfEZqzZdj_s',
+            title: 'The Windows Adventure (Part 5A)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/vfEZqzZdj_s?si=OG8GaXS0z0bAIvZG'
+          },
+          {
+            id: 'xzueesOqYFg',
+            title: 'The Windows Adventure (Part 5B)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/xzueesOqYFg?si=C2ixcRqifM6St0EK'
+          },
+          {
+            id: 'nehglfe6nBQ',
+            title: 'The Windows Adventure (Part 6)',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/nehglfe6nBQ?si=t7OuZ7CQvkGLaz_C'
+          },
+          {
+            id: 'RprZzOTliDM',
+            title: 'TWA 7 the party and the aftermath',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/RprZzOTliDM?si=GIj-GJ4sSDfkDm3B'
+          },
+          {
+            id: 'KsqDThabxF8',
+            title: 'TWA 8',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/KsqDThabxF8?si=eGpBrgwOhbq-2-4-'
+          },
+          {
+            id: 'K8VCG4eBnoI',
+            title: 'TWA 9 into an abyss into a strange world',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/K8VCG4eBnoI?si=ASN2n7AYqJAaonXd'
+          },
+          {
+            id: '0Ztf1EC1B38',
+            title: 'TWA 10 an interesting chaotic world',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/0Ztf1EC1B38?si=SVDmP5M4lKTd2xws'
+          },
+          {
+            id: 'ZnN1klY7QPc',
+            title: "TWA 11 morals don't exist in Pittsburgh",
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/ZnN1klY7QPc?si=B9hXfVD1kgd05KWh'
+          },
+          {
+            id: 'TaduTVEOYhs',
+            title: 'TWA 12 here we go again',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/TaduTVEOYhs?si=VwRUOZTAz-igfqy5'
+          },
+          {
+            id: 'afKxbsXhV78',
+            title: 'TWA 13 peace at last',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/afKxbsXhV78?si=mLW1BUTNBA_Gax-H'
+          },
+          {
+            id: 'O4NDhiV7euw',
+            title: 'TWA 14 the trip to Miami',
+            creator: 'Aqua7002',
+            url: 'https://youtu.be/O4NDhiV7euw?si=sOKtrxWTHF1lvbNY'
           }
         ]
       }
