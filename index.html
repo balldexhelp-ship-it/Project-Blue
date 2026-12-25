@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Blue — Media Player</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_arrow,pause,replay_10,forward_10,repeat,skip_previous,skip_next,expand_more,open_in_new,movie" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_arrow,pause,replay_10,forward_10,repeat,skip_previous,skip_next,expand_more,open_in_new,movie,fullscreen,fullscreen_exit" />
   <style>
     * { box-sizing: border-box; }
 
@@ -124,6 +124,14 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #0B0F14;
+    }
+
+    .embed-wrapper:fullscreen,
+    .embed-wrapper:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      background: #000000;
     }
 
     .embed-wrapper iframe,
@@ -381,7 +389,7 @@
 
     <!-- Player Screen + Custom Controls -->
     <section class="player-card" aria-label="Media player">
-      <div class="embed-wrapper">
+      <div id="embed-wrapper" class="embed-wrapper">
         <div id="yt-player"></div>
       </div>
 
@@ -409,6 +417,9 @@
         <button id="loop-btn" class="ctrl-btn" type="button" title="Auto loop current video" aria-pressed="false" aria-label="Auto loop video">
           <span class="material-symbols-outlined">repeat</span>
           <span>Loop</span>
+        </button>
+        <button id="fullscreen-btn" class="ctrl-btn" type="button" title="Toggle fullscreen (Esc to exit)" aria-pressed="false" aria-label="Enter fullscreen">
+          <span id="fullscreen-icon" class="material-symbols-outlined">fullscreen</span>
         </button>
       </div>
     </section>
@@ -448,6 +459,9 @@
     const statusReadoutEl = document.getElementById('status-readout');
     const playPauseIconEl = document.getElementById('play-pause-icon');
     const loopBtnEl = document.getElementById('loop-btn');
+    const embedWrapperEl = document.getElementById('embed-wrapper');
+    const fullscreenBtnEl = document.getElementById('fullscreen-btn');
+    const fullscreenIconEl = document.getElementById('fullscreen-icon');
     const categoriesContainerEl = document.getElementById('categories-container');
 
     function renderCategories() {
@@ -549,14 +563,20 @@
         videoId: initialVideo.id,
         playerVars: {
           controls: 0,
+          fs: 1,
           rel: 0,
           playsinline: 1,
           enablejsapi: 1,
           origin: window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined
         },
         events: {
-          onReady: () => {
+          onReady: (event) => {
             apiReady = true;
+            const iframe = event.target.getIframe();
+            if (iframe) {
+              iframe.setAttribute('allowfullscreen', '');
+              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+            }
             statusReadoutEl.textContent = `Ready · ${initialVideo.title} (${initialVideo.creator})`;
           },
           onStateChange: (event) => {
@@ -575,6 +595,42 @@
         }
       });
     };
+
+    // Fullscreen helpers
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function syncFullscreenUI() {
+      const isFs = Boolean(getFullscreenElement());
+      fullscreenBtnEl.classList.toggle('active', isFs);
+      fullscreenBtnEl.setAttribute('aria-pressed', String(isFs));
+      fullscreenBtnEl.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen');
+      fullscreenIconEl.textContent = isFs ? 'fullscreen_exit' : 'fullscreen';
+    }
+
+    fullscreenBtnEl.addEventListener('click', async () => {
+      try {
+        if (!getFullscreenElement()) {
+          if (embedWrapperEl.requestFullscreen) {
+            await embedWrapperEl.requestFullscreen();
+          } else if (embedWrapperEl.webkitRequestFullscreen) {
+            embedWrapperEl.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      } catch (err) {
+        statusReadoutEl.textContent = 'Fullscreen is blocked by this browser.';
+      }
+    });
+
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
 
     document.getElementById('play-pause-btn').addEventListener('click', () => {
       if (!apiReady || !ytPlayer) return;
