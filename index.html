@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Blue — Media Player</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_arrow,pause,replay_10,forward_10,repeat,skip_previous,skip_next,expand_more,open_in_new,movie,fullscreen,fullscreen_exit,screen_rotation" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_arrow,pause,replay_10,forward_10,repeat,skip_previous,skip_next,expand_more,open_in_new,movie,fullscreen,fullscreen_exit,screen_rotation,folder,arrow_back" />
   <style>
     * { box-sizing: border-box; }
 
@@ -45,7 +45,7 @@
 
     .top-bar-inner {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 18px;
       display: flex;
@@ -136,7 +136,7 @@
       color: #5CA4FF;
     }
 
-    /* Layout wrapper: single column by default, split in mobile landscape */
+    /* Layout wrapper: single column by default */
     .media-layout {
       display: flex;
       flex-direction: column;
@@ -248,13 +248,130 @@
       background: #356DB8;
     }
 
-    /* Categories */
-    .category-block {
+    /* Right-side / Below Panel */
+    .browser-panel {
       background: #1A222D;
       border-radius: 16px;
-      margin-bottom: 14px;
-      overflow: hidden;
+      padding: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(92, 164, 255, 0.16);
+    }
+
+    .back-btn {
+      background: #141B24;
+      color: #CBE0FF;
+      border: 1px solid rgba(92, 164, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .back-btn:hover,
+    .back-btn:focus-visible {
+      background: #233042;
+      border-color: #5CA4FF;
+      outline: none;
+    }
+
+    .old-list-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #CBE0FF;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .old-list-toggle input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #5CA4FF;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Series Folder Buttons */
+    .series-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .series-btn {
+      width: 100%;
+      background: #141B24;
+      border: 1px solid rgba(92, 164, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #CBE0FF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .series-btn:hover,
+    .series-btn:focus-visible {
+      background: #1D2E45;
+      border-color: #5CA4FF;
+      outline: none;
+    }
+
+    .folder-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #233042;
+      border: 1px solid rgba(92, 164, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #5CA4FF;
+    }
+
+    .series-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .series-count {
+      font-size: 12px;
+      font-weight: 400;
+      color: #9EB2C7;
+    }
+
+    /* Old Collapsible Categories */
+    .category-block {
+      background: #141B24;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(92, 164, 255, 0.16);
     }
 
     .category-block:last-child {
@@ -265,14 +382,14 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 15px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       color: #CBE0FF;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
@@ -301,7 +418,7 @@
     }
 
     .category-list {
-      padding: 0 12px 12px 12px;
+      padding: 0 10px 10px 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -309,6 +426,12 @@
 
     .category-block.collapsed .category-list {
       display: none;
+    }
+
+    .series-video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     /* YouTube-style video card acting as one button */
@@ -326,6 +449,10 @@
       font-family: inherit;
       cursor: pointer;
       transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .category-block .video-card {
+      background: #10141A;
     }
 
     .video-card:hover,
@@ -410,7 +537,26 @@
       }
     }
 
-    /* Mobile Landscape: player on the left, video list on the right */
+    /* Desktop split layout (player + controls left, series/list right) */
+    @media (hover: hover) and (pointer: fine) {
+      .page-container {
+        max-width: 1120px;
+      }
+
+      .media-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+        align-items: start;
+        gap: 18px;
+      }
+
+      .player-card {
+        position: sticky;
+        top: 84px;
+      }
+    }
+
+    /* Mobile Landscape split layout + auto-hiding top bar */
     @media (pointer: coarse) and (hover: none) and (orientation: landscape) {
       .page-container {
         max-width: 100%;
@@ -503,7 +649,7 @@
     </div>
 
     <div class="media-layout">
-      <!-- Player Screen + Custom Controls (Left in mobile landscape) -->
+      <!-- Player Screen + Custom Controls (Left on desktop & mobile landscape) -->
       <section class="player-card" aria-label="Media player">
         <div id="embed-wrapper" class="embed-wrapper">
           <div id="yt-player"></div>
@@ -541,8 +687,20 @@
         </div>
       </section>
 
-      <!-- Categorized Video List (Right in mobile landscape) -->
-      <section id="categories-container" aria-label="Animation categories"></section>
+      <!-- Series Buttons / Video List (Right on desktop & mobile landscape) -->
+      <section class="browser-panel" aria-label="Series and animation browser">
+        <div class="panel-toolbar">
+          <button id="back-to-series-btn" class="back-btn" type="button" style="display: none;">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back</span>
+          </button>
+          <label class="old-list-toggle">
+            <input id="show-old-list-checkbox" type="checkbox">
+            <span>Show old list</span>
+          </label>
+        </div>
+        <div id="browser-content"></div>
+      </section>
     </div>
 
   </main>
@@ -700,6 +858,8 @@
 
     const flatVideos = VIDEO_CATEGORIES.flatMap((cat) => cat.videos);
     let currentIndex = 0;
+    let selectedSeriesId = null;
+    let showOldList = false;
     let isLoopEnabled = false;
     let isPlaying = false;
     let ytPlayer = null;
@@ -714,7 +874,9 @@
     const embedWrapperEl = document.getElementById('embed-wrapper');
     const fullscreenBtnEl = document.getElementById('fullscreen-btn');
     const fullscreenIconEl = document.getElementById('fullscreen-icon');
-    const categoriesContainerEl = document.getElementById('categories-container');
+    const backToSeriesBtnEl = document.getElementById('back-to-series-btn');
+    const showOldListCheckboxEl = document.getElementById('show-old-list-checkbox');
+    const browserContentEl = document.getElementById('browser-content');
 
     // Mobile landscape auto-hide top bar: only visible when scrolled to the very top
     const mobileLandscapeQuery = window.matchMedia('(pointer: coarse) and (hover: none) and (orientation: landscape)');
@@ -731,57 +893,111 @@
     mobileLandscapeQuery.addEventListener('change', updateTopBarVisibility);
     updateTopBarVisibility();
 
-    function renderCategories() {
-      categoriesContainerEl.innerHTML = '';
+    function createVideoCard(video) {
+      const globalIndex = flatVideos.findIndex((v) => v.id === video.id && v.title === video.title);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'video-card' + (globalIndex === currentIndex ? ' active' : '');
+      card.dataset.index = String(globalIndex);
+      card.innerHTML = `
+        <div class="video-thumb-box">
+          <img src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg" alt="${video.title} thumbnail" loading="lazy">
+        </div>
+        <div class="video-info">
+          <div class="video-title">${video.title}</div>
+          <div class="video-creator">${video.creator}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => selectVideo(globalIndex, true));
+      return card;
+    }
+
+    function renderBrowser() {
+      browserContentEl.innerHTML = '';
+
+      if (showOldList) {
+        backToSeriesBtnEl.style.display = 'none';
+
+        VIDEO_CATEGORIES.forEach((category) => {
+          const block = document.createElement('div');
+          block.className = 'category-block' + (category.defaultOpen ? '' : ' collapsed');
+
+          const header = document.createElement('button');
+          header.type = 'button';
+          header.className = 'category-header';
+          header.setAttribute('aria-expanded', String(Boolean(category.defaultOpen)));
+          header.innerHTML = `
+            <span class="category-left">
+              <span class="material-symbols-outlined">movie</span>
+              <span>${category.name}</span>
+            </span>
+            <span class="material-symbols-outlined category-chevron">expand_more</span>
+          `;
+
+          const list = document.createElement('div');
+          list.className = 'category-list';
+          category.videos.forEach((video) => list.appendChild(createVideoCard(video)));
+
+          header.addEventListener('click', () => {
+            const collapsed = block.classList.toggle('collapsed');
+            header.setAttribute('aria-expanded', String(!collapsed));
+          });
+
+          block.appendChild(header);
+          block.appendChild(list);
+          browserContentEl.appendChild(block);
+        });
+        return;
+      }
+
+      if (selectedSeriesId) {
+        const series = VIDEO_CATEGORIES.find((c) => c.id === selectedSeriesId);
+        if (series) {
+          backToSeriesBtnEl.style.display = 'inline-flex';
+          const list = document.createElement('div');
+          list.className = 'series-video-list';
+          series.videos.forEach((video) => list.appendChild(createVideoCard(video)));
+          browserContentEl.appendChild(list);
+          return;
+        }
+      }
+
+      backToSeriesBtnEl.style.display = 'none';
+      const buttonsWrap = document.createElement('div');
+      buttonsWrap.className = 'series-buttons';
 
       VIDEO_CATEGORIES.forEach((category) => {
-        const block = document.createElement('div');
-        block.className = 'category-block' + (category.defaultOpen ? '' : ' collapsed');
-
-        const header = document.createElement('button');
-        header.type = 'button';
-        header.className = 'category-header';
-        header.setAttribute('aria-expanded', String(Boolean(category.defaultOpen)));
-        header.innerHTML = `
-          <span class="category-left">
-            <span class="material-symbols-outlined">movie</span>
-            <span>${category.name}</span>
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'series-btn';
+        btn.innerHTML = `
+          <span class="folder-square" aria-hidden="true">
+            <span class="material-symbols-outlined">folder</span>
           </span>
-          <span class="material-symbols-outlined category-chevron">expand_more</span>
+          <span class="series-meta">
+            <span>${category.name}</span>
+            <span class="series-count">${category.videos.length} episodes</span>
+          </span>
         `;
-
-        const list = document.createElement('div');
-        list.className = 'category-list';
-
-        category.videos.forEach((video) => {
-          const globalIndex = flatVideos.findIndex((v) => v.id === video.id && v.title === video.title);
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'video-card' + (globalIndex === currentIndex ? ' active' : '');
-          card.dataset.index = String(globalIndex);
-          card.innerHTML = `
-            <div class="video-thumb-box">
-              <img src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg" alt="${video.title} thumbnail" loading="lazy">
-            </div>
-            <div class="video-info">
-              <div class="video-title">${video.title}</div>
-              <div class="video-creator">${video.creator}</div>
-            </div>
-          `;
-          card.addEventListener('click', () => selectVideo(globalIndex, true));
-          list.appendChild(card);
+        btn.addEventListener('click', () => {
+          selectedSeriesId = category.id;
+          renderBrowser();
         });
-
-        header.addEventListener('click', () => {
-          const collapsed = block.classList.toggle('collapsed');
-          header.setAttribute('aria-expanded', String(!collapsed));
-        });
-
-        block.appendChild(header);
-        block.appendChild(list);
-        categoriesContainerEl.appendChild(block);
+        buttonsWrap.appendChild(btn);
       });
+
+      browserContentEl.appendChild(buttonsWrap);
     }
+
+    backToSeriesBtnEl.addEventListener('click', () => {
+      selectedSeriesId = null;
+      renderBrowser();
+    });
+
+    showOldListCheckboxEl.addEventListener('change', (event) => {
+      showOldList = Boolean(event.target.checked);
+      renderBrowser();
+    });
 
     function syncActiveCard() {
       document.querySelectorAll('.video-card').forEach((card) => {
@@ -942,7 +1158,7 @@
       }
     });
 
-    renderCategories();
+    renderBrowser();
     updateMetaUI();
   </script>
 </body>
