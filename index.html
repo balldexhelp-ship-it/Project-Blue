@@ -306,7 +306,7 @@
       background: #305380;
     }
 
-    /* Right-side / Below Panel */
+    /* Right-side / Below Panel with isolated scrolling */
     .browser-panel {
       background: #1A222D;
       border: 1px solid var(--border-subtle);
@@ -314,6 +314,10 @@
       padding: 14px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       animation: panelFadeIn 0.48s var(--ease-smooth) both;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      max-height: 52dvh;
     }
 
     .panel-toolbar {
@@ -325,6 +329,35 @@
       margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    #browser-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #browser-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    #browser-content::-webkit-scrollbar-track {
+      background: rgba(16, 20, 26, 0.45);
+      border-radius: 999px;
+    }
+
+    #browser-content::-webkit-scrollbar-thumb {
+      background: rgba(148, 179, 214, 0.28);
+      border-radius: 999px;
+    }
+
+    #browser-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(164, 196, 232, 0.45);
     }
 
     .back-btn {
@@ -696,6 +729,12 @@
         position: sticky;
         top: 84px;
       }
+
+      .browser-panel {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100dvh - 108px);
+      }
     }
 
     /* Mobile Landscape split layout + auto-hiding top bar */
@@ -735,6 +774,12 @@
       .player-card {
         position: sticky;
         top: 12px;
+      }
+
+      .browser-panel {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100dvh - 36px);
       }
 
       .video-thumb-box {
@@ -1068,6 +1113,7 @@
     }
 
     function renderBrowser() {
+      browserContentEl.scrollTop = 0;
       browserContentEl.innerHTML = '';
       const stage = document.createElement('div');
       stage.className = 'view-stage';
