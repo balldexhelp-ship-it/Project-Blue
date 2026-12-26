@@ -7,12 +7,19 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_arrow,pause,replay_10,forward_10,repeat,skip_previous,skip_next,expand_more,open_in_new,movie,fullscreen,fullscreen_exit,screen_rotation,folder,arrow_back" />
   <style>
     :root {
+      --md-bg: #0E141B;
+      --md-surface: #18202A;
+      --md-surface-high: #222C38;
+      --md-surface-highest: #2A3544;
+      --md-on-surface: #E3E8EF;
+      --md-on-surface-variant: #C4C7C5;
+      --md-primary: #A8C7FA;
+      --md-on-primary: #062E6F;
+      --md-primary-container: #1E3A5F;
+      --md-on-primary-container: #D3E3FD;
+      --md-focus-ring: rgba(168, 199, 250, 0.55);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-settle: cubic-bezier(0.2, 0.85, 0.25, 1);
-      --border-subtle: rgba(148, 179, 214, 0.16);
-      --border-hover: rgba(164, 196, 232, 0.30);
-      --border-active: rgba(164, 196, 232, 0.42);
-      --focus-ring: rgba(164, 196, 232, 0.56);
     }
 
     * { box-sizing: border-box; }
@@ -20,9 +27,9 @@
     body {
       margin: 0;
       padding: 0;
-      background: #10141A;
+      background: var(--md-bg);
       font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #E8F0F8;
+      color: var(--md-on-surface);
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -35,7 +42,7 @@
     @keyframes panelFadeIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -46,26 +53,25 @@
     @keyframes cardEnter {
       from {
         opacity: 0;
-        transform: translateY(8px) scale(0.99);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    /* Short Blue Top Bar */
+    /* Solid M3 Top Bar */
     .top-bar {
       width: 100%;
       height: 64px;
-      background: linear-gradient(90deg, #16263D 0%, #1E3A5F 100%);
-      border-bottom: 1px solid var(--border-subtle);
+      background: var(--md-surface);
       display: flex;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 20;
-      transition: transform 0.34s var(--ease-smooth), opacity 0.28s var(--ease-smooth);
+      transition: transform 0.32s var(--ease-smooth), opacity 0.26s var(--ease-smooth);
       will-change: transform, opacity;
     }
 
@@ -90,15 +96,15 @@
       width: auto;
       max-width: 110px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 10px;
       flex-shrink: 0;
     }
 
     .top-title {
       font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.6px;
-      color: #D5E3F5;
+      letter-spacing: 0.4px;
+      color: var(--md-on-surface);
     }
 
     .page-container {
@@ -107,7 +113,6 @@
       padding: 20px 16px 56px 16px;
     }
 
-    /* Button above screen, below top bar */
     .top-action-row {
       display: flex;
       align-items: center;
@@ -118,24 +123,23 @@
     }
 
     .action-btn {
-      background: #233042;
-      color: #D5E3F5;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 14px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 18px;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      transition: background-color 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), transform 0.24s var(--ease-settle);
+      transition: background-color 0.24s var(--ease-smooth), transform 0.22s var(--ease-settle);
     }
 
     .action-btn:hover {
-      background: #2A3A4F;
-      border-color: var(--border-hover);
+      background: #BDD4FC;
       transform: translateY(-1px);
     }
 
@@ -144,62 +148,56 @@
     }
 
     .action-btn:focus-visible {
-      background: #2A3A4F;
-      outline: 1.5px solid var(--focus-ring);
+      outline: 2px solid var(--md-focus-ring);
       outline-offset: 2px;
     }
 
     .now-playing-label {
       font-size: 13px;
-      color: #B4C2D1;
+      color: var(--md-on-surface-variant);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       max-width: 100%;
-      transition: opacity 0.25s var(--ease-smooth);
+      transition: opacity 0.24s var(--ease-smooth);
     }
 
-    /* Rotate hint (only shown on mobile portrait) */
     .rotate-hint {
       display: none;
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #9EB2C7;
-      background: #141B24;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      color: var(--md-on-surface-variant);
+      background: var(--md-surface);
+      border-radius: 14px;
       padding: 8px 12px;
       margin-bottom: 12px;
     }
 
     .rotate-hint .material-symbols-outlined {
       font-size: 18px;
-      color: #9EB8D6;
+      color: var(--md-primary);
     }
 
-    /* Layout wrapper: single column by default */
     .media-layout {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
-    /* Player Shell */
+    /* Flattened M3 Player Container */
     .player-card {
-      background: #1A222D;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: var(--md-surface);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      animation: panelFadeIn 0.42s var(--ease-smooth) both;
+      animation: panelFadeIn 0.38s var(--ease-smooth) both;
     }
 
     .embed-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0B0F14;
+      background: #080C11;
     }
 
     .embed-wrapper:fullscreen,
@@ -220,104 +218,99 @@
     }
 
     .now-playing-meta {
-      padding: 14px 16px 8px 16px;
+      padding: 16px 18px 8px 18px;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .now-playing-title {
-      font-size: 17px;
-      font-weight: 600;
-      color: #D5E3F5;
-      transition: opacity 0.22s var(--ease-smooth);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--md-on-surface);
+      line-height: 1.3;
+      transition: opacity 0.2s var(--ease-smooth);
     }
 
     .now-playing-creator {
       font-size: 13px;
-      color: #9EB2C7;
-      transition: opacity 0.22s var(--ease-smooth);
+      color: var(--md-on-surface-variant);
+      transition: opacity 0.2s var(--ease-smooth);
     }
 
     .meta-swap {
       opacity: 0.35;
     }
 
-    /* Custom Media Controls */
+    /* Merged Controls inside Player Container */
     .controls-bar {
-      padding: 10px 14px 16px 14px;
+      padding: 10px 16px 18px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .ctrl-btn {
-      background: #141B24;
-      color: #D5E3F5;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      min-width: 48px;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface);
+      border: none;
+      border-radius: 9999px;
+      min-width: 46px;
       height: 44px;
-      padding: 0 12px;
+      padding: 0 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth), transform 0.22s var(--ease-settle);
+      transition: background-color 0.24s var(--ease-smooth), color 0.24s var(--ease-smooth), transform 0.2s var(--ease-settle);
     }
 
     .ctrl-btn.primary {
-      background: #274469;
-      border-color: rgba(164, 196, 232, 0.34);
-      color: #F1F6FC;
-      min-width: 58px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      min-width: 64px;
+      height: 46px;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #BDD4FC;
     }
 
     .ctrl-btn.active {
-      background: #21344D;
-      border-color: var(--border-active);
-      color: #BDD2EB;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
 
     .ctrl-btn:hover {
-      background: #222F40;
-      border-color: var(--border-hover);
+      background: var(--md-surface-highest);
       transform: translateY(-1px);
     }
 
     .ctrl-btn:active {
-      transform: translateY(0) scale(0.95);
+      transform: translateY(0) scale(0.96);
     }
 
     .ctrl-btn:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
+      outline: 2px solid var(--md-focus-ring);
       outline-offset: 2px;
     }
 
-    .ctrl-btn.primary:hover {
-      background: #305380;
-    }
-
-    /* Right-side / Below Panel with isolated scrolling */
+    /* Browser Panel with isolated scrolling */
     .browser-panel {
-      background: #1A222D;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: var(--md-surface);
+      border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-      animation: panelFadeIn 0.48s var(--ease-smooth) both;
+      animation: panelFadeIn 0.44s var(--ease-smooth) both;
       display: flex;
       flex-direction: column;
       min-height: 0;
-      max-height: 52dvh;
+      max-height: 54dvh;
     }
 
     .panel-toolbar {
@@ -327,8 +320,7 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 4px 10px 4px;
       flex-shrink: 0;
     }
 
@@ -347,25 +339,21 @@
     }
 
     #browser-content::-webkit-scrollbar-track {
-      background: rgba(16, 20, 26, 0.45);
-      border-radius: 999px;
+      background: var(--md-bg);
+      border-radius: 9999px;
     }
 
     #browser-content::-webkit-scrollbar-thumb {
-      background: rgba(148, 179, 214, 0.28);
-      border-radius: 999px;
-    }
-
-    #browser-content::-webkit-scrollbar-thumb:hover {
-      background: rgba(164, 196, 232, 0.45);
+      background: var(--md-surface-highest);
+      border-radius: 9999px;
     }
 
     .back-btn {
-      background: #141B24;
-      color: #D5E3F5;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 7px 12px;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface);
+      border: none;
+      border-radius: 9999px;
+      padding: 8px 14px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
@@ -373,21 +361,15 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: background-color 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), transform 0.22s var(--ease-settle);
+      transition: background-color 0.24s var(--ease-smooth), transform 0.2s var(--ease-settle);
     }
 
     .back-btn:hover {
-      background: #222F40;
-      border-color: var(--border-hover);
-      transform: translateX(-2px);
-    }
-
-    .back-btn:active {
-      transform: translateX(0) scale(0.97);
+      background: var(--md-surface-highest);
     }
 
     .back-btn:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
+      outline: 2px solid var(--md-focus-ring);
       outline-offset: 2px;
     }
 
@@ -396,7 +378,7 @@
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      color: #D5E3F5;
+      color: var(--md-on-surface-variant);
       cursor: pointer;
       user-select: none;
     }
@@ -404,81 +386,65 @@
     .old-list-toggle input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      accent-color: #6B8EB8;
+      accent-color: var(--md-primary);
       cursor: pointer;
       margin: 0;
-      border-radius: 4px;
-    }
-
-    .old-list-toggle input[type="checkbox"]:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
-      outline-offset: 2px;
     }
 
     .view-stage {
-      animation: panelFadeIn 0.34s var(--ease-smooth) both;
+      animation: panelFadeIn 0.3s var(--ease-smooth) both;
     }
 
-    /* Series Folder Buttons */
     .series-buttons {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .series-btn {
       width: 100%;
-      background: #141B24;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: var(--md-surface-high);
+      border: none;
+      border-radius: 16px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 14px;
-      color: #D5E3F5;
+      color: var(--md-on-surface);
       font-family: inherit;
       font-size: 16px;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      animation: cardEnter 0.38s var(--ease-smooth) both;
-      animation-delay: calc(var(--stagger, 0) * 55ms);
-      transition: background-color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), transform 0.28s var(--ease-settle);
+      animation: cardEnter 0.34s var(--ease-smooth) both;
+      animation-delay: calc(var(--stagger, 0) * 45ms);
+      transition: background-color 0.24s var(--ease-smooth), transform 0.22s var(--ease-settle);
     }
 
     .series-btn:hover {
-      background: #1B2533;
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
+      background: var(--md-surface-highest);
     }
 
     .series-btn:active {
-      transform: translateY(0) scale(0.985);
+      transform: scale(0.99);
     }
 
     .series-btn:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
+      outline: 2px solid var(--md-focus-ring);
       outline-offset: 2px;
     }
 
     .folder-square {
       width: 44px;
       height: 44px;
-      border-radius: 10px;
-      background: #233042;
-      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: var(--md-primary-container);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #A9C2DF;
+      color: var(--md-on-primary-container);
       overflow: hidden;
-      transition: transform 0.32s var(--ease-settle), border-color 0.3s var(--ease-smooth);
-    }
-
-    .series-btn:hover .folder-square {
-      transform: scale(1.04);
-      border-color: var(--border-hover);
     }
 
     .folder-square img {
@@ -498,18 +464,17 @@
     .series-count {
       font-size: 12px;
       font-weight: 400;
-      color: #9EB2C7;
+      color: var(--md-on-surface-variant);
     }
 
-    /* Old Collapsible Categories with smooth CSS Grid 0fr -> 1fr expansion */
+    /* Collapsible Old List Categories */
     .category-block {
-      background: #141B24;
-      border-radius: 14px;
-      margin-bottom: 12px;
+      background: var(--md-surface-high);
+      border-radius: 16px;
+      margin-bottom: 10px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      animation: cardEnter 0.38s var(--ease-smooth) both;
-      animation-delay: calc(var(--stagger, 0) * 60ms);
+      animation: cardEnter 0.34s var(--ease-smooth) both;
+      animation-delay: calc(var(--stagger, 0) * 50ms);
     }
 
     .category-block:last-child {
@@ -525,22 +490,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      color: #D5E3F5;
+      color: var(--md-on-surface);
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: background-color 0.28s var(--ease-smooth);
+      transition: background-color 0.24s var(--ease-smooth);
     }
 
     .category-header:hover {
-      background: #1C2634;
-    }
-
-    .category-header:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
-      outline-offset: -2px;
+      background: var(--md-surface-highest);
     }
 
     .category-left {
@@ -550,8 +510,8 @@
     }
 
     .category-chevron {
-      color: #9EB8D6;
-      transition: transform 0.38s var(--ease-smooth);
+      color: var(--md-on-surface-variant);
+      transition: transform 0.34s var(--ease-smooth);
     }
 
     .category-block.collapsed .category-chevron {
@@ -561,7 +521,7 @@
     .category-collapse {
       display: grid;
       grid-template-rows: 1fr;
-      transition: grid-template-rows 0.4s var(--ease-smooth);
+      transition: grid-template-rows 0.36s var(--ease-smooth);
     }
 
     .category-block.collapsed .category-collapse {
@@ -573,33 +533,23 @@
       min-height: 0;
     }
 
-    .category-list {
-      padding: 0 10px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.32s var(--ease-smooth), transform 0.38s var(--ease-smooth);
-    }
-
-    .category-block.collapsed .category-list {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
+    .category-list,
     .series-video-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* YouTube-style video card acting as one button */
+    .category-list {
+      padding: 0 10px 10px 10px;
+    }
+
+    /* Episode Cards */
     .video-card {
       width: 100%;
-      background: #141B24;
-      border: 1px solid transparent;
-      border-radius: 12px;
+      background: var(--md-surface-high);
+      border: none;
+      border-radius: 14px;
       padding: 10px;
       display: flex;
       align-items: flex-start;
@@ -608,43 +558,39 @@
       color: inherit;
       font-family: inherit;
       cursor: pointer;
-      animation: cardEnter 0.36s var(--ease-smooth) both;
-      animation-delay: calc(min(var(--stagger, 0), 10) * 35ms);
-      transition: background-color 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), transform 0.26s var(--ease-settle);
+      animation: cardEnter 0.32s var(--ease-smooth) both;
+      animation-delay: calc(min(var(--stagger, 0), 10) * 30ms);
+      transition: background-color 0.24s var(--ease-smooth), transform 0.22s var(--ease-settle);
     }
 
     .category-block .video-card {
-      background: #10141A;
+      background: var(--md-surface);
     }
 
     .video-card:hover {
-      background: #1C2634;
-      border-color: var(--border-subtle);
-      transform: translateY(-1px);
+      background: var(--md-surface-highest);
     }
 
     .video-card:active {
-      transform: translateY(0) scale(0.99);
+      transform: scale(0.99);
     }
 
     .video-card:focus-visible {
-      outline: 1.5px solid var(--focus-ring);
+      outline: 2px solid var(--md-focus-ring);
       outline-offset: 2px;
     }
 
     .video-card.active {
-      background: #1B2736;
-      border-color: var(--border-active);
+      background: var(--md-primary-container);
     }
 
     .video-thumb-box {
-      width: 148px;
+      width: 144px;
       aspect-ratio: 16 / 9;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #0B0F14;
-      pointer-events: none;
+      background: #080C11;
     }
 
     .video-thumb-box img {
@@ -652,11 +598,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.38s var(--ease-smooth);
-    }
-
-    .video-card:hover .video-thumb-box img {
-      transform: scale(1.03);
     }
 
     .video-info {
@@ -669,37 +610,39 @@
     }
 
     .video-title {
-      font-size: 15px;
-      font-weight: 500;
-      color: #D5E3F5;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--md-on-surface);
       line-height: 1.35;
       word-break: break-word;
     }
 
+    .video-card.active .video-title {
+      color: var(--md-on-primary-container);
+    }
+
     .video-creator {
-      font-size: 13px;
-      color: #9EB2C7;
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
       line-height: 1.3;
     }
 
-    /* Small screen tweaks */
     @media (max-width: 540px) {
       .video-thumb-box {
-        width: 124px;
+        width: 120px;
       }
 
       .controls-bar {
-        gap: 8px;
+        gap: 6px;
       }
 
       .ctrl-btn {
-        min-width: 44px;
+        min-width: 42px;
         height: 42px;
-        padding: 0 9px;
+        padding: 0 10px;
       }
     }
 
-    /* Mobile / Touch devices: hide fullscreen button, show rotate hint in portrait */
     @media (pointer: coarse) and (hover: none) {
       #fullscreen-btn {
         display: none;
@@ -712,7 +655,6 @@
       }
     }
 
-    /* Desktop split layout (player + controls left, series/list right) */
     @media (hover: hover) and (pointer: fine) {
       .page-container {
         max-width: 1120px;
@@ -725,19 +667,17 @@
         gap: 18px;
       }
 
-      .player-card {
+      .player-card,
+      .browser-panel {
         position: sticky;
         top: 84px;
       }
 
       .browser-panel {
-        position: sticky;
-        top: 84px;
         max-height: calc(100dvh - 108px);
       }
     }
 
-    /* Mobile Landscape split layout + auto-hiding top bar */
     @media (pointer: coarse) and (hover: none) and (orientation: landscape) {
       .page-container {
         max-width: 100%;
@@ -752,18 +692,6 @@
         height: 52px;
       }
 
-      .top-logo {
-        height: 30px;
-      }
-
-      .top-title {
-        font-size: 16px;
-      }
-
-      .top-action-row {
-        margin-bottom: 10px;
-      }
-
       .media-layout {
         display: grid;
         grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
@@ -771,34 +699,18 @@
         gap: 14px;
       }
 
-      .player-card {
+      .player-card,
+      .browser-panel {
         position: sticky;
         top: 12px;
       }
 
       .browser-panel {
-        position: sticky;
-        top: 12px;
         max-height: calc(100dvh - 36px);
       }
 
       .video-thumb-box {
         width: 112px;
-      }
-
-      .video-title {
-        font-size: 14px;
-      }
-
-      .controls-bar {
-        gap: 6px;
-        padding: 8px 10px 12px 10px;
-      }
-
-      .ctrl-btn {
-        min-width: 40px;
-        height: 38px;
-        padding: 0 8px;
       }
     }
 
@@ -815,22 +727,19 @@
 </head>
 <body>
 
-  <!-- Short Blue Top Bar -->
   <header id="top-bar" class="top-bar">
     <div class="top-bar-inner">
       <img
         class="top-logo"
         src="https://i.postimg.cc/6QWx7cv6/Untitled25-20261224230636.png"
         alt="Project Blue logo"
-        onerror="this.onerror=null; this.src='https://placehold.co/96x36/1E3A5F/D5E3F5?text=PB';"
+        onerror="this.onerror=null; this.src='https://placehold.co/96x36/18202A/A8C7FA?text=PB';"
       >
       <span class="top-title">Project Blue</span>
     </div>
   </header>
 
   <main class="page-container">
-
-    <!-- Button above screen, below top bar -->
     <div class="top-action-row">
       <button id="open-youtube-btn" class="action-btn" type="button">
         <span class="material-symbols-outlined">open_in_new</span>
@@ -839,14 +748,12 @@
       <div id="status-readout" class="now-playing-label">Loading player...</div>
     </div>
 
-    <!-- Shown only on mobile portrait -->
     <div class="rotate-hint" role="note">
       <span class="material-symbols-outlined">screen_rotation</span>
       <span>Rotate your phone to landscape for side-by-side viewing</span>
     </div>
 
     <div class="media-layout">
-      <!-- Player Screen + Custom Controls (Left on desktop & mobile landscape) -->
       <section class="player-card" aria-label="Media player">
         <div id="embed-wrapper" class="embed-wrapper">
           <div id="yt-player"></div>
@@ -877,14 +784,12 @@
             <span class="material-symbols-outlined">repeat</span>
             <span>Loop</span>
           </button>
-          <!-- Hidden on mobile/touch devices via CSS -->
           <button id="fullscreen-btn" class="ctrl-btn" type="button" title="Toggle fullscreen (Esc to exit)" aria-pressed="false" aria-label="Enter fullscreen">
             <span id="fullscreen-icon" class="material-symbols-outlined">fullscreen</span>
           </button>
         </div>
       </section>
 
-      <!-- Series Buttons / Video List (Right on desktop & mobile landscape) -->
       <section class="browser-panel" aria-label="Series and animation browser">
         <div class="panel-toolbar">
           <button id="back-to-series-btn" class="back-btn" type="button" style="display: none;">
@@ -899,121 +804,34 @@
         <div id="browser-content"></div>
       </section>
     </div>
-
   </main>
 
   <script>
     const SERIES_ICON_URL = 'https://i.postimg.cc/Zn1s3GTT/Untitled25-20261225032648.png';
 
-    // Add more categories/videos here; Prev/Next only cycles through this list.
     const VIDEO_CATEGORIES = [
       {
         id: 'twa',
         name: 'TWA',
         defaultOpen: true,
         videos: [
-          {
-            id: 'UQJ27r-omBM',
-            title: 'The Windows Adventure (Part 1)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/UQJ27r-omBM?si=f7VC1RnJwKOD11na'
-          },
-          {
-            id: 'Wq_TFe9bFSY',
-            title: 'The Windows Adventure (Part 2)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/Wq_TFe9bFSY?si=Gt38XEfGR0HNSe8L'
-          },
-          {
-            id: '8ubYiHpCLN4',
-            title: 'The Windows Adventure (Part 3A)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/8ubYiHpCLN4?si=87C1jdusxAHv1DgE'
-          },
-          {
-            id: 'FUltB-ev_3U',
-            title: 'The Windows Adventure (Part 3B)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/FUltB-ev_3U?si=NigPBruthKEbDXPI'
-          },
-          {
-            id: 'jXgN_py_HEY',
-            title: 'The Windows Adventure (Part 4A)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/jXgN_py_HEY?si=aMLKAzlD3au-513K'
-          },
-          {
-            id: '1QeWuVVkrg0',
-            title: 'The Windows Adventure (Part 4B)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/1QeWuVVkrg0?si=CsMnbTgB9XFaa8Yx'
-          },
-          {
-            id: 'vfEZqzZdj_s',
-            title: 'The Windows Adventure (Part 5A)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/vfEZqzZdj_s?si=OG8GaXS0z0bAIvZG'
-          },
-          {
-            id: 'xzueesOqYFg',
-            title: 'The Windows Adventure (Part 5B)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/xzueesOqYFg?si=C2ixcRqifM6St0EK'
-          },
-          {
-            id: 'nehglfe6nBQ',
-            title: 'The Windows Adventure (Part 6)',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/nehglfe6nBQ?si=t7OuZ7CQvkGLaz_C'
-          },
-          {
-            id: 'RprZzOTliDM',
-            title: 'TWA 7 the party and the aftermath',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/RprZzOTliDM?si=GIj-GJ4sSDfkDm3B'
-          },
-          {
-            id: 'KsqDThabxF8',
-            title: 'TWA 8',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/KsqDThabxF8?si=eGpBrgwOhbq-2-4-'
-          },
-          {
-            id: 'K8VCG4eBnoI',
-            title: 'TWA 9 into an abyss into a strange world',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/K8VCG4eBnoI?si=ASN2n7AYqJAaonXd'
-          },
-          {
-            id: '0Ztf1EC1B38',
-            title: 'TWA 10 an interesting chaotic world',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/0Ztf1EC1B38?si=SVDmP5M4lKTd2xws'
-          },
-          {
-            id: 'ZnN1klY7QPc',
-            title: "TWA 11 morals don't exist in Pittsburgh",
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/ZnN1klY7QPc?si=B9hXfVD1kgd05KWh'
-          },
-          {
-            id: 'TaduTVEOYhs',
-            title: 'TWA 12 here we go again',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/TaduTVEOYhs?si=VwRUOZTAz-igfqy5'
-          },
-          {
-            id: 'afKxbsXhV78',
-            title: 'TWA 13 peace at last',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/afKxbsXhV78?si=mLW1BUTNBA_Gax-H'
-          },
-          {
-            id: 'O4NDhiV7euw',
-            title: 'TWA 14 the trip to Miami',
-            creator: 'Aqua7002',
-            url: 'https://youtu.be/O4NDhiV7euw?si=sOKtrxWTHF1lvbNY'
-          }
+          { id: 'UQJ27r-omBM', title: 'The Windows Adventure (Part 1)', creator: 'Aqua7002', url: 'https://youtu.be/UQJ27r-omBM?si=f7VC1RnJwKOD11na' },
+          { id: 'Wq_TFe9bFSY', title: 'The Windows Adventure (Part 2)', creator: 'Aqua7002', url: 'https://youtu.be/Wq_TFe9bFSY?si=Gt38XEfGR0HNSe8L' },
+          { id: '8ubYiHpCLN4', title: 'The Windows Adventure (Part 3A)', creator: 'Aqua7002', url: 'https://youtu.be/8ubYiHpCLN4?si=87C1jdusxAHv1DgE' },
+          { id: 'FUltB-ev_3U', title: 'The Windows Adventure (Part 3B)', creator: 'Aqua7002', url: 'https://youtu.be/FUltB-ev_3U?si=NigPBruthKEbDXPI' },
+          { id: 'jXgN_py_HEY', title: 'The Windows Adventure (Part 4A)', creator: 'Aqua7002', url: 'https://youtu.be/jXgN_py_HEY?si=aMLKAzlD3au-513K' },
+          { id: '1QeWuVVkrg0', title: 'The Windows Adventure (Part 4B)', creator: 'Aqua7002', url: 'https://youtu.be/1QeWuVVkrg0?si=CsMnbTgB9XFaa8Yx' },
+          { id: 'vfEZqzZdj_s', title: 'The Windows Adventure (Part 5A)', creator: 'Aqua7002', url: 'https://youtu.be/vfEZqzZdj_s?si=OG8GaXS0z0bAIvZG' },
+          { id: 'xzueesOqYFg', title: 'The Windows Adventure (Part 5B)', creator: 'Aqua7002', url: 'https://youtu.be/xzueesOqYFg?si=C2ixcRqifM6St0EK' },
+          { id: 'nehglfe6nBQ', title: 'The Windows Adventure (Part 6)', creator: 'Aqua7002', url: 'https://youtu.be/nehglfe6nBQ?si=t7OuZ7CQvkGLaz_C' },
+          { id: 'RprZzOTliDM', title: 'TWA 7 the party and the aftermath', creator: 'Aqua7002', url: 'https://youtu.be/RprZzOTliDM?si=GIj-GJ4sSDfkDm3B' },
+          { id: 'KsqDThabxF8', title: 'TWA 8', creator: 'Aqua7002', url: 'https://youtu.be/KsqDThabxF8?si=eGpBrgwOhbq-2-4-' },
+          { id: 'K8VCG4eBnoI', title: 'TWA 9 into an abyss into a strange world', creator: 'Aqua7002', url: 'https://youtu.be/K8VCG4eBnoI?si=ASN2n7AYqJAaonXd' },
+          { id: '0Ztf1EC1B38', title: 'TWA 10 an interesting chaotic world', creator: 'Aqua7002', url: 'https://youtu.be/0Ztf1EC1B38?si=SVDmP5M4lKTd2xws' },
+          { id: 'ZnN1klY7QPc', title: "TWA 11 morals don't exist in Pittsburgh", creator: 'Aqua7002', url: 'https://youtu.be/ZnN1klY7QPc?si=B9hXfVD1kgd05KWh' },
+          { id: 'TaduTVEOYhs', title: 'TWA 12 here we go again', creator: 'Aqua7002', url: 'https://youtu.be/TaduTVEOYhs?si=VwRUOZTAz-igfqy5' },
+          { id: 'afKxbsXhV78', title: 'TWA 13 peace at last', creator: 'Aqua7002', url: 'https://youtu.be/afKxbsXhV78?si=mLW1BUTNBA_Gax-H' },
+          { id: 'O4NDhiV7euw', title: 'TWA 14 the trip to Miami', creator: 'Aqua7002', url: 'https://youtu.be/O4NDhiV7euw?si=sOKtrxWTHF1lvbNY' }
         ]
       },
       {
@@ -1021,36 +839,11 @@
         name: 'Final Update',
         defaultOpen: false,
         videos: [
-          {
-            id: '38UahavvNtw',
-            title: 'Final Update (Part 1) The Murder',
-            creator: 'MJ_StdF',
-            url: 'https://youtu.be/38UahavvNtw?si=JJEKadka735PtvC4'
-          },
-          {
-            id: 'nTfzYbRcYoA',
-            title: 'Final Update (Part 2) misjudged',
-            creator: 'MJ_StdF',
-            url: 'https://youtu.be/nTfzYbRcYoA?si=ymBMZDv1mAQtEOGG'
-          },
-          {
-            id: 'XeVsLBO9gxk',
-            title: 'Final Update (Part 3) pursuit',
-            creator: 'MJ_StdF',
-            url: 'https://youtu.be/XeVsLBO9gxk?si=N_khAea5ScRkb72f'
-          },
-          {
-            id: '6PdLCsXUlcY',
-            title: 'Final Update (Part 4) Dilemmas',
-            creator: 'MJ_StdF',
-            url: 'https://youtu.be/6PdLCsXUlcY?si=Ql4a4gQECrYdOpQl'
-          },
-          {
-            id: 'S0nf-0-qBIE',
-            title: 'Final Update (Part 5) Dilemmas',
-            creator: 'MJ_StdF',
-            url: 'https://youtu.be/S0nf-0-qBIE?si=bh-6aOR02H4KQNW0'
-          }
+          { id: '38UahavvNtw', title: 'Final Update (Part 1) The Murder', creator: 'MJ_StdF', url: 'https://youtu.be/38UahavvNtw?si=JJEKadka735PtvC4' },
+          { id: 'nTfzYbRcYoA', title: 'Final Update (Part 2) misjudged', creator: 'MJ_StdF', url: 'https://youtu.be/nTfzYbRcYoA?si=ymBMZDv1mAQtEOGG' },
+          { id: 'XeVsLBO9gxk', title: 'Final Update (Part 3) pursuit', creator: 'MJ_StdF', url: 'https://youtu.be/XeVsLBO9gxk?si=N_khAea5ScRkb72f' },
+          { id: '6PdLCsXUlcY', title: 'Final Update (Part 4) Dilemmas', creator: 'MJ_StdF', url: 'https://youtu.be/6PdLCsXUlcY?si=Ql4a4gQECrYdOpQl' },
+          { id: 'S0nf-0-qBIE', title: 'Final Update (Part 5) Dilemmas', creator: 'MJ_StdF', url: 'https://youtu.be/S0nf-0-qBIE?si=bh-6aOR02H4KQNW0' }
         ]
       },
       {
@@ -1058,138 +851,28 @@
         name: 'ATTIB',
         defaultOpen: false,
         videos: [
-          {
-            id: '39_9qRI-xi0',
-            title: 'ATTIB 1 | final moments',
-            creator: 'astral7002',
-            url: 'https://youtu.be/39_9qRI-xi0?si=URVxUdoQczxOyHVi'
-          },
-          {
-            id: '148nlKCpA_c',
-            title: 'ATTIB 2 | the journey up',
-            creator: 'astral7002',
-            url: 'https://youtu.be/148nlKCpA_c?si=06-c1dtT9G47Oc94'
-          },
-          {
-            id: 'd3fekcrDwWo',
-            title: 'ATTIB 3 | arrival',
-            creator: 'astral7002',
-            url: 'https://youtu.be/d3fekcrDwWo?si=Kxt8TMrU92oeyyzR'
-          },
-          {
-            id: 'Sqb_JbdvQhY',
-            title: 'ATTIB 4 | threshold',
-            creator: 'astral7002',
-            url: 'https://youtu.be/Sqb_JbdvQhY?si=O75hfyPgAQk3TlMz'
-          },
-          {
-            id: 'xAWrvscgonc',
-            title: 'ATTIB 5 | the party',
-            creator: 'astral7002',
-            url: 'https://youtu.be/xAWrvscgonc?si=u7Sqf4PeDFOU26_K'
-          },
-          {
-            id: 'eSpVo39eqqA',
-            title: 'ATTIB 6 | exploration',
-            creator: 'astral7002',
-            url: 'https://youtu.be/eSpVo39eqqA?si=Byu7fsqhrPdmPSUi'
-          },
-          {
-            id: 'uvD_3ANQLIg',
-            title: 'ATTIB 7 | minions',
-            creator: 'astral7002',
-            url: 'https://youtu.be/uvD_3ANQLIg?si=wphytMhT0peCtc_0'
-          },
-          {
-            id: 'GLgFQbA-qyU',
-            title: 'ATTIB 8 | reflection',
-            creator: 'astral7002',
-            url: 'https://youtu.be/GLgFQbA-qyU?si=Zyw2hOz4vCNeTyf_'
-          },
-          {
-            id: '0o0DVksD6-Y',
-            title: 'ATTIB 9 | kernel',
-            creator: 'astral7002',
-            url: 'https://youtu.be/0o0DVksD6-Y?si=0I6MYc95nlIOj2pF'
-          },
-          {
-            id: 'Tb8aMzB7agA',
-            title: 'ATTIB 10 | undercover',
-            creator: 'astral7002',
-            url: 'https://youtu.be/Tb8aMzB7agA?si=HuxURohYPzahzo1j'
-          },
-          {
-            id: 'qAwGvcqe0kA',
-            title: 'ATTIB 11 | escape',
-            creator: 'astral7002',
-            url: 'https://youtu.be/qAwGvcqe0kA?si=JuESt7IwMg9gZwFn'
-          },
-          {
-            id: 'kU8XG7QNng8',
-            title: 'ATTIB 12 | reality',
-            creator: 'astral7002',
-            url: 'https://youtu.be/kU8XG7QNng8?si=YCaIERApMSHTvuuF'
-          },
-          {
-            id: 'xrRM90jQsgc',
-            title: 'ATTIB 13 | the riverbanks',
-            creator: 'astral7002',
-            url: 'https://youtu.be/xrRM90jQsgc?si=Jai30J_w97P4fX_5'
-          },
-          {
-            id: 'Vy0zIiqAI14',
-            title: 'ATTIB 14 | new beginnings',
-            creator: 'astral7002',
-            url: 'https://youtu.be/Vy0zIiqAI14?si=j0xlUMb2D8tI-MHh'
-          },
-          {
-            id: 'zmwKYHEMcAM',
-            title: 'ATTIB 15 | the door',
-            creator: 'astral7002',
-            url: 'https://youtu.be/zmwKYHEMcAM?si=pkZ9tmPzN_e60rqs'
-          },
-          {
-            id: 'EhHPa0TD61g',
-            title: 'ATTIB 16 | light speed',
-            creator: 'astral7002',
-            url: 'https://youtu.be/EhHPa0TD61g?si=VKJf11FnmQBWa89e'
-          },
-          {
-            id: '4yltQI0VzzU',
-            title: 'ATTIB 17 | location seven',
-            creator: 'astral7002',
-            url: 'https://youtu.be/4yltQI0VzzU?si=KNEZhUU9PPkv49Cv'
-          },
-          {
-            id: 'rrwMb7DAKa4',
-            title: 'ATTIB 18 | look around',
-            creator: 'astral7002',
-            url: 'https://youtu.be/rrwMb7DAKa4?si=LFIwmyz5WYZfFHro'
-          },
-          {
-            id: 'UprVAsfquPs',
-            title: 'ATTIB 19 | the good life',
-            creator: 'astral7002',
-            url: 'https://youtu.be/UprVAsfquPs?si=-v7EQTuB6D-dvBpc'
-          },
-          {
-            id: 'sDoa-mzZ8b8',
-            title: 'ATTIB 20 | the other side of the sky',
-            creator: 'astral7002',
-            url: 'https://youtu.be/sDoa-mzZ8b8?si=0GeyQw5xx73D6THB'
-          },
-          {
-            id: '8LD3usNwqko',
-            title: 'ATTIB 21 | some place like space',
-            creator: 'astral7002',
-            url: 'https://youtu.be/8LD3usNwqko?si=Xorxk-DMGhboawo0'
-          },
-          {
-            id: 'T3S5twND9DM',
-            title: 'ATTIB 22 | thats not yours!',
-            creator: 'astral7002',
-            url: 'https://youtu.be/T3S5twND9DM?si=mlXu_fHH8k1sdtn1'
-          }
+          { id: '39_9qRI-xi0', title: 'ATTIB 1 | final moments', creator: 'astral7002', url: 'https://youtu.be/39_9qRI-xi0?si=URVxUdoQczxOyHVi' },
+          { id: '148nlKCpA_c', title: 'ATTIB 2 | the journey up', creator: 'astral7002', url: 'https://youtu.be/148nlKCpA_c?si=06-c1dtT9G47Oc94' },
+          { id: 'd3fekcrDwWo', title: 'ATTIB 3 | arrival', creator: 'astral7002', url: 'https://youtu.be/d3fekcrDwWo?si=Kxt8TMrU92oeyyzR' },
+          { id: 'Sqb_JbdvQhY', title: 'ATTIB 4 | threshold', creator: 'astral7002', url: 'https://youtu.be/Sqb_JbdvQhY?si=O75hfyPgAQk3TlMz' },
+          { id: 'xAWrvscgonc', title: 'ATTIB 5 | the party', creator: 'astral7002', url: 'https://youtu.be/xAWrvscgonc?si=u7Sqf4PeDFOU26_K' },
+          { id: 'eSpVo39eqqA', title: 'ATTIB 6 | exploration', creator: 'astral7002', url: 'https://youtu.be/eSpVo39eqqA?si=Byu7fsqhrPdmPSUi' },
+          { id: 'uvD_3ANQLIg', title: 'ATTIB 7 | minions', creator: 'astral7002', url: 'https://youtu.be/uvD_3ANQLIg?si=wphytMhT0peCtc_0' },
+          { id: 'GLgFQbA-qyU', title: 'ATTIB 8 | reflection', creator: 'astral7002', url: 'https://youtu.be/GLgFQbA-qyU?si=Zyw2hOz4vCNeTyf_' },
+          { id: '0o0DVksD6-Y', title: 'ATTIB 9 | kernel', creator: 'astral7002', url: 'https://youtu.be/0o0DVksD6-Y?si=0I6MYc95nlIOj2pF' },
+          { id: 'Tb8aMzB7agA', title: 'ATTIB 10 | undercover', creator: 'astral7002', url: 'https://youtu.be/Tb8aMzB7agA?si=HuxURohYPzahzo1j' },
+          { id: 'qAwGvcqe0kA', title: 'ATTIB 11 | escape', creator: 'astral7002', url: 'https://youtu.be/qAwGvcqe0kA?si=JuESt7IwMg9gZwFn' },
+          { id: 'kU8XG7QNng8', title: 'ATTIB 12 | reality', creator: 'astral7002', url: 'https://youtu.be/kU8XG7QNng8?si=YCaIERApMSHTvuuF' },
+          { id: 'xrRM90jQsgc', title: 'ATTIB 13 | the riverbanks', creator: 'astral7002', url: 'https://youtu.be/xrRM90jQsgc?si=Jai30J_w97P4fX_5' },
+          { id: 'Vy0zIiqAI14', title: 'ATTIB 14 | new beginnings', creator: 'astral7002', url: 'https://youtu.be/Vy0zIiqAI14?si=j0xlUMb2D8tI-MHh' },
+          { id: 'zmwKYHEMcAM', title: 'ATTIB 15 | the door', creator: 'astral7002', url: 'https://youtu.be/zmwKYHEMcAM?si=pkZ9tmPzN_e60rqs' },
+          { id: 'EhHPa0TD61g', title: 'ATTIB 16 | light speed', creator: 'astral7002', url: 'https://youtu.be/EhHPa0TD61g?si=VKJf11FnmQBWa89e' },
+          { id: '4yltQI0VzzU', title: 'ATTIB 17 | location seven', creator: 'astral7002', url: 'https://youtu.be/4yltQI0VzzU?si=KNEZhUU9PPkv49Cv' },
+          { id: 'rrwMb7DAKa4', title: 'ATTIB 18 | look around', creator: 'astral7002', url: 'https://youtu.be/rrwMb7DAKa4?si=LFIwmyz5WYZfFHro' },
+          { id: 'UprVAsfquPs', title: 'ATTIB 19 | the good life', creator: 'astral7002', url: 'https://youtu.be/UprVAsfquPs?si=-v7EQTuB6D-dvBpc' },
+          { id: 'sDoa-mzZ8b8', title: 'ATTIB 20 | the other side of the sky', creator: 'astral7002', url: 'https://youtu.be/sDoa-mzZ8b8?si=0GeyQw5xx73D6THB' },
+          { id: '8LD3usNwqko', title: 'ATTIB 21 | some place like space', creator: 'astral7002', url: 'https://youtu.be/8LD3usNwqko?si=Xorxk-DMGhboawo0' },
+          { id: 'T3S5twND9DM', title: 'ATTIB 22 | thats not yours!', creator: 'astral7002', url: 'https://youtu.be/T3S5twND9DM?si=mlXu_fHH8k1sdtn1' }
         ]
       },
       {
@@ -1197,24 +880,9 @@
         name: 'Digital Downfall',
         defaultOpen: false,
         videos: [
-          {
-            id: 'XZ-L-wn2854',
-            title: "Digital Downfall 1 | the start of Vista's demise",
-            creator: 'aqua7002',
-            url: 'https://youtu.be/XZ-L-wn2854?si=6S_u_oqlALv994st'
-          },
-          {
-            id: '68Z4tGZ2gWs',
-            title: 'Digital Downfall 2 the bullying continues and the resolution starts',
-            creator: 'aqua7002',
-            url: 'https://youtu.be/68Z4tGZ2gWs?si=keXNb_fF7Hbx2SNB'
-          },
-          {
-            id: '8d4PeJInfKA',
-            title: 'Digital Downfall 3 | problems is coming to an end',
-            creator: 'aqua7002',
-            url: 'https://youtu.be/8d4PeJInfKA?si=U9t7aoiCOt4L6Qxt'
-          }
+          { id: 'XZ-L-wn2854', title: "Digital Downfall 1 | the start of Vista's demise", creator: 'aqua7002', url: 'https://youtu.be/XZ-L-wn2854?si=6S_u_oqlALv994st' },
+          { id: '68Z4tGZ2gWs', title: 'Digital Downfall 2 the bullying continues and the resolution starts', creator: 'aqua7002', url: 'https://youtu.be/68Z4tGZ2gWs?si=keXNb_fF7Hbx2SNB' },
+          { id: '8d4PeJInfKA', title: 'Digital Downfall 3 | problems is coming to an end', creator: 'aqua7002', url: 'https://youtu.be/8d4PeJInfKA?si=U9t7aoiCOt4L6Qxt' }
         ]
       },
       {
@@ -1222,174 +890,60 @@
         name: 'Windows Vista dies remastered',
         defaultOpen: false,
         videos: [
-          {
-            id: 'Hhzv0-fyyZs',
-            title: 'Windows Vista Dies Part 1 Remastered - Prologue',
-            creator: 'vista6002',
-            url: 'https://youtu.be/Hhzv0-fyyZs?si=vWlhyyIiO6TO9E6Q'
-          },
-          {
-            id: 'XDxOj6aS2d8',
-            title: "Windows Vista Dies Part 2 Remastered - Vista's Demise",
-            creator: 'vista6002',
-            url: 'https://youtu.be/XDxOj6aS2d8?si=4VFZXkWtAVV5-zW0'
-          },
-          {
-            id: '2_1eWTAy5EI',
-            title: 'Windows Vista Dies Part 3 Remastered - The "Start" of an adventure',
-            creator: 'vista6002',
-            url: 'https://youtu.be/2_1eWTAy5EI?si=hsBqoq9ttyW28p48'
-          },
-          {
-            id: 'LUCdQJFxl4c',
-            title: 'Windows Vista Dies Part 4 Remastered - Home Sweet Home',
-            creator: 'vista6002',
-            url: 'https://youtu.be/LUCdQJFxl4c?si=LlkGjnos8vCokpoq'
-          },
-          {
-            id: '_mceyC268Uo',
-            title: "Windows Vista Dies Part 5 Remastered - XP's Vista Laptop",
-            creator: 'vista6002',
-            url: 'https://youtu.be/LUCdQJFxl4c?si=0D_LlAaUS3HIGE34'
-          },
-          {
-            id: 'FgMuvcJVqgo',
-            title: 'Windows Vista Dies Part 6 Remastered - The Walk',
-            creator: 'vista6002',
-            url: 'https://youtu.be/FgMuvcJVqgo?si=tSF0y9DJ33Rq5jcZ'
-          },
-          {
-            id: '-bd_7UNeLrw',
-            title: 'Windows Vista Dies Part 7 Remastered - Vienna',
-            creator: 'vista6002',
-            url: 'https://youtu.be/-bd_7UNeLrw?si=Cn8uvu_uJ9TARwAK'
-          },
-          {
-            id: '-zyBG_EfLb8',
-            title: 'Windows Vista Dies Part 8 Remastered - Decay',
-            creator: 'vista6002',
-            url: 'https://youtu.be/-zyBG_EfLb8?si=2QXwtWN7Ljh4TiIO'
-          },
-          {
-            id: 'sw9ACAAthfg',
-            title: 'Windows Vista Dies Part 9 Remastered - The Chase',
-            creator: 'vista6002',
-            url: 'https://youtu.be/sw9ACAAthfg?si=McyS3tOcTqNYpDcE'
-          },
-          {
-            id: '2bYo-mzn3DY',
-            title: 'Windows Vista Dies Part 10 Remastered - Confession',
-            creator: 'vista6002',
-            url: 'https://youtu.be/2bYo-mzn3DY?si=h6RFSQrVOEOFD2HS'
-          },
-          {
-            id: 'v5GhC2XiAVE',
-            title: 'Windows Vista Dies Part 11 Remastered - Dimension',
-            creator: 'vista6002',
-            url: 'https://youtu.be/v5GhC2XiAVE?si=HsrusISqwef2Whu4'
-          },
-          {
-            id: 'qEXAgxlfiUk',
-            title: 'Windows Vista Dies Part 12 Remastered - Conflict',
-            creator: 'vista6002',
-            url: 'https://youtu.be/qEXAgxlfiUk?si=24lc78bnqZvdmANH'
-          },
-          {
-            id: '3fXmWfO6PjU',
-            title: 'Windows Vista Dies Part 13 Remastered - Investigation',
-            creator: 'vista6002',
-            url: 'https://youtu.be/3fXmWfO6PjU?si=Bvt9SYkER0RPOvGm'
-          },
-          {
-            id: 'ADFh9jFASQA',
-            title: 'Windows Vista Dies Part 14 Remastered: Betrayal?',
-            creator: 'vista6002',
-            url: 'https://youtu.be/ADFh9jFASQA?si=vcusQR8VzwFIpdtg'
-          },
-          {
-            id: 'Q4Rj49oeTms',
-            title: "Windows Vista Dies Part 15 Remastered - Vista's Tragic Past",
-            creator: 'vista6002',
-            url: 'https://youtu.be/Q4Rj49oeTms?si=OR-9DeS-gxQ97T44'
-          },
-          {
-            id: 'Hhy7kx6SXm0',
-            title: 'Windows Vista Dies Part 16 Remastered - Trip To Hell (+ face reveal)',
-            creator: 'vista6002',
-            url: 'https://youtu.be/Hhy7kx6SXm0?si=zUhpzvSiqRBsyn7M'
-          },
-          {
-            id: 'W0MTQTYRnNo',
-            title: 'Windows Vista Dies Part 17 Remastered - Despair',
-            creator: 'vista6002',
-            url: 'https://youtu.be/W0MTQTYRnNo?si=YfGeQtLI3Jq8YgXc'
-          },
-          {
-            id: 'EIpCsh0vHcQ',
-            title: 'Windows Vista Dies Part 18 Remastered - New Hope',
-            creator: 'vista6002',
-            url: 'https://youtu.be/EIpCsh0vHcQ?si=XR0w_g6K8b_lqP07'
-          },
-          {
-            id: 'r4XR90HogSI',
-            title: "Windows Vista Dies Part 19 Remastered - XP's Terrible Tale",
-            creator: 'vista6002',
-            url: 'https://youtu.be/r4XR90HogSI?si=KlWEiAgMqwUKO_E2'
-          },
-          {
-            id: 'dMbes8pD0l0',
-            title: 'Windows Vista Dies: Part 20 Remastered - The Great Escape',
-            creator: 'vista6002',
-            url: 'https://youtu.be/dMbes8pD0l0?si=qLRmPogT1q6a4aeP'
-          },
-          {
-            id: 'ya4vREO-Pm0',
-            title: 'Windows Vista Dies Part 21 Remastered - Never Forgotten',
-            creator: 'vista6002',
-            url: 'https://youtu.be/ya4vREO-Pm0?si=x3wsnpgoZQgST2BE'
-          },
-          {
-            id: 'nVxy34JhJMc',
-            title: 'Windows Vista Dies Part 22 Remastered - Vacation',
-            creator: 'vista6002',
-            url: 'https://youtu.be/nVxy34JhJMc?si=aKcpdINEF4TWgmBx'
-          },
-          {
-            id: 'EHHMQj-DYwI',
-            title: 'Windows Vista Dies Part 23 Remastered - Escape of Evil',
-            creator: 'vista6002',
-            url: 'https://youtu.be/EHHMQj-DYwI?si=9OKPgNaubdeQz6jU'
-          },
-          {
-            id: 'L6ih6I5Mk2I',
-            title: 'Windows Vista Dies Part 24 Remastered - Abduction',
-            creator: 'vista6002',
-            url: 'https://youtu.be/L6ih6I5Mk2I?si=2OFQlCBggaCfgGpL'
-          },
-          {
-            id: 'PNr9jvX-_CY',
-            title: 'Windows Vista Dies Part 25 Remastered - Interrogation',
-            creator: 'vista6002',
-            url: 'https://youtu.be/PNr9jvX-_CY?si=FBSYLbbHpmsWBMTW'
-          },
-          {
-            id: 'UOZyOwvp6-Y',
-            title: 'Windows Vista Dies Part 26 Remastered - Rocky Road',
-            creator: 'vista6002',
-            url: 'https://youtu.be/UOZyOwvp6-Y?si=LOj2B9N0mc5N3JHD'
-          },
-          {
-            id: 'qFbX7F-eV1w',
-            title: 'Windows Vista Dies Part 27 Remastered - Redemption',
-            creator: 'vista6002',
-            url: 'https://youtu.be/qFbX7F-eV1w?si=yfUXrGRs3ZClc0tP'
-          },
-          {
-            id: 'u0ynL9vvrew',
-            title: 'Windows Vista Dies Part 28 Remastered - Desperation',
-            creator: 'vista6002',
-            url: 'https://youtu.be/u0ynL9vvrew?si=-2AbeQ474WFUnYp8'
-          }
+          { id: 'Hhzv0-fyyZs', title: 'Windows Vista Dies Part 1 Remastered - Prologue', creator: 'vista6002', url: 'https://youtu.be/Hhzv0-fyyZs?si=vWlhyyIiO6TO9E6Q' },
+          { id: 'XDxOj6aS2d8', title: "Windows Vista Dies Part 2 Remastered - Vista's Demise", creator: 'vista6002', url: 'https://youtu.be/XDxOj6aS2d8?si=4VFZXkWtAVV5-zW0' },
+          { id: '2_1eWTAy5EI', title: 'Windows Vista Dies Part 3 Remastered - The "Start" of an adventure', creator: 'vista6002', url: 'https://youtu.be/2_1eWTAy5EI?si=hsBqoq9ttyW28p48' },
+          { id: 'LUCdQJFxl4c', title: 'Windows Vista Dies Part 4 Remastered - Home Sweet Home', creator: 'vista6002', url: 'https://youtu.be/LUCdQJFxl4c?si=LlkGjnos8vCokpoq' },
+          { id: '_mceyC268Uo', title: "Windows Vista Dies Part 5 Remastered - XP's Vista Laptop", creator: 'vista6002', url: 'https://youtu.be/LUCdQJFxl4c?si=0D_LlAaUS3HIGE34' },
+          { id: 'FgMuvcJVqgo', title: 'Windows Vista Dies Part 6 Remastered - The Walk', creator: 'vista6002', url: 'https://youtu.be/FgMuvcJVqgo?si=tSF0y9DJ33Rq5jcZ' },
+          { id: '-bd_7UNeLrw', title: 'Windows Vista Dies Part 7 Remastered - Vienna', creator: 'vista6002', url: 'https://youtu.be/-bd_7UNeLrw?si=Cn8uvu_uJ9TARwAK' },
+          { id: '-zyBG_EfLb8', title: 'Windows Vista Dies Part 8 Remastered - Decay', creator: 'vista6002', url: 'https://youtu.be/-zyBG_EfLb8?si=2QXwtWN7Ljh4TiIO' },
+          { id: 'sw9ACAAthfg', title: 'Windows Vista Dies Part 9 Remastered - The Chase', creator: 'vista6002', url: 'https://youtu.be/sw9ACAAthfg?si=McyS3tOcTqNYpDcE' },
+          { id: '2bYo-mzn3DY', title: 'Windows Vista Dies Part 10 Remastered - Confession', creator: 'vista6002', url: 'https://youtu.be/2bYo-mzn3DY?si=h6RFSQrVOEOFD2HS' },
+          { id: 'v5GhC2XiAVE', title: 'Windows Vista Dies Part 11 Remastered - Dimension', creator: 'vista6002', url: 'https://youtu.be/v5GhC2XiAVE?si=HsrusISqwef2Whu4' },
+          { id: 'qEXAgxlfiUk', title: 'Windows Vista Dies Part 12 Remastered - Conflict', creator: 'vista6002', url: 'https://youtu.be/qEXAgxlfiUk?si=24lc78bnqZvdmANH' },
+          { id: '3fXmWfO6PjU', title: 'Windows Vista Dies Part 13 Remastered - Investigation', creator: 'vista6002', url: 'https://youtu.be/3fXmWfO6PjU?si=Bvt9SYkER0RPOvGm' },
+          { id: 'ADFh9jFASQA', title: 'Windows Vista Dies Part 14 Remastered: Betrayal?', creator: 'vista6002', url: 'https://youtu.be/ADFh9jFASQA?si=vcusQR8VzwFIpdtg' },
+          { id: 'Q4Rj49oeTms', title: "Windows Vista Dies Part 15 Remastered - Vista's Tragic Past", creator: 'vista6002', url: 'https://youtu.be/Q4Rj49oeTms?si=OR-9DeS-gxQ97T44' },
+          { id: 'Hhy7kx6SXm0', title: 'Windows Vista Dies Part 16 Remastered - Trip To Hell (+ face reveal)', creator: 'vista6002', url: 'https://youtu.be/Hhy7kx6SXm0?si=zUhpzvSiqRBsyn7M' },
+          { id: 'W0MTQTYRnNo', title: 'Windows Vista Dies Part 17 Remastered - Despair', creator: 'vista6002', url: 'https://youtu.be/W0MTQTYRnNo?si=YfGeQtLI3Jq8YgXc' },
+          { id: 'EIpCsh0vHcQ', title: 'Windows Vista Dies Part 18 Remastered - New Hope', creator: 'vista6002', url: 'https://youtu.be/EIpCsh0vHcQ?si=XR0w_g6K8b_lqP07' },
+          { id: 'r4XR90HogSI', title: "Windows Vista Dies Part 19 Remastered - XP's Terrible Tale", creator: 'vista6002', url: 'https://youtu.be/r4XR90HogSI?si=KlWEiAgMqwUKO_E2' },
+          { id: 'dMbes8pD0l0', title: 'Windows Vista Dies: Part 20 Remastered - The Great Escape', creator: 'vista6002', url: 'https://youtu.be/dMbes8pD0l0?si=qLRmPogT1q6a4aeP' },
+          { id: 'ya4vREO-Pm0', title: 'Windows Vista Dies Part 21 Remastered - Never Forgotten', creator: 'vista6002', url: 'https://youtu.be/ya4vREO-Pm0?si=x3wsnpgoZQgST2BE' },
+          { id: 'nVxy34JhJMc', title: 'Windows Vista Dies Part 22 Remastered - Vacation', creator: 'vista6002', url: 'https://youtu.be/nVxy34JhJMc?si=aKcpdINEF4TWgmBx' },
+          { id: 'EHHMQj-DYwI', title: 'Windows Vista Dies Part 23 Remastered - Escape of Evil', creator: 'vista6002', url: 'https://youtu.be/EHHMQj-DYwI?si=9OKPgNaubdeQz6jU' },
+          { id: 'L6ih6I5Mk2I', title: 'Windows Vista Dies Part 24 Remastered - Abduction', creator: 'vista6002', url: 'https://youtu.be/L6ih6I5Mk2I?si=2OFQlCBggaCfgGpL' },
+          { id: 'PNr9jvX-_CY', title: 'Windows Vista Dies Part 25 Remastered - Interrogation', creator: 'vista6002', url: 'https://youtu.be/PNr9jvX-_CY?si=FBSYLbbHpmsWBMTW' },
+          { id: 'UOZyOwvp6-Y', title: 'Windows Vista Dies Part 26 Remastered - Rocky Road', creator: 'vista6002', url: 'https://youtu.be/UOZyOwvp6-Y?si=LOj2B9N0mc5N3JHD' },
+          { id: 'qFbX7F-eV1w', title: 'Windows Vista Dies Part 27 Remastered - Redemption', creator: 'vista6002', url: 'https://youtu.be/qFbX7F-eV1w?si=yfUXrGRs3ZClc0tP' },
+          { id: 'u0ynL9vvrew', title: 'Windows Vista Dies Part 28 Remastered - Desperation', creator: 'vista6002', url: 'https://youtu.be/u0ynL9vvrew?si=-2AbeQ474WFUnYp8' }
+        ]
+      },
+      {
+        id: 'goodbye-windows-10',
+        name: 'goodbye Windows 10',
+        defaultOpen: false,
+        videos: [
+          { id: '33GFHsJXTps', title: 'Goodbye Windows, 10 | August and September', creator: 'Project Blue', url: 'https://youtu.be/33GFHsJXTps?si=TS0dOjIkXjyUleIL' }
+        ]
+      },
+      {
+        id: 'windows-search-and-death',
+        name: 'Windows search and death',
+        defaultOpen: false,
+        videos: [
+          { id: 'oiglhaQ1dtg', title: 'Windows search and death (part 1) bad Christmas', creator: 'Project Blue', url: 'https://youtu.be/oiglhaQ1dtg?si=LFUEOU-pRBu11HT1' },
+          { id: 'aEOCSEGw6dk', title: 'Windows search and death | (part 2) the search for 3.1', creator: 'Project Blue', url: 'https://youtu.be/aEOCSEGw6dk?si=0m1Hkw8yyopdbtmY' },
+          { id: 'H6ebXFba-MU', title: 'Windows search and death | (part 3) first meeting', creator: 'Project Blue', url: 'https://youtu.be/H6ebXFba-MU?si=e43Kz5f5zgkV6YLc' },
+          { id: 'Q5Kg2KYxAoM', title: 'Windows search and death | (part 4) here you are!', creator: 'Project Blue', url: 'https://youtu.be/Q5Kg2KYxAoM?si=krNv2RvVxLCeO6mB' },
+          { id: 'n5B9krLIRJ8', title: 'Windows search and death | (part 5) time is not over yet', creator: 'Project Blue', url: 'https://youtu.be/n5B9krLIRJ8?si=VXz5AaOJEUxzpc_n' },
+          { id: 'h6Xzk4LEgbg', title: 'Windows search and death | (part 6) Plan B', creator: 'Project Blue', url: 'https://youtu.be/h6Xzk4LEgbg?si=Wjze5JuJMpJQZFjs' },
+          { id: 'SSzNyvsnVTk', title: 'Windows search and death | (part 7) Plan B 2', creator: 'Project Blue', url: 'https://youtu.be/SSzNyvsnVTk?si=u3u-8_EKyOq0fL3r' },
+          { id: 'NwFd3eNc8Rg', title: 'Windows search and death | (part 8) Welcome Back!', creator: 'Project Blue', url: 'https://youtu.be/NwFd3eNc8Rg?si=dMBMA9AJBAZ_J2Jo' },
+          { id: '-rr8S4u98EI', title: 'Windows search and death | (part 9) What we know now', creator: 'Project Blue', url: 'https://youtu.be/-rr8S4u98EI?si=0ImU6N7TElJQsGsW' },
+          { id: 'hqWV1moBK9s', title: 'Windows search and death | (part 10) GI 3 something -9', creator: 'Project Blue', url: 'https://youtu.be/hqWV1moBK9s?si=HespBvOHAerUw5rD' },
+          { id: 'Sc9ia1eVKiw', title: 'Windows search and death | (part 11)', creator: 'Project Blue', url: 'https://youtu.be/Sc9ia1eVKiw?si=zos9HVczOnkIq-vD' }
         ]
       }
     ];
@@ -1416,7 +970,6 @@
     const showOldListCheckboxEl = document.getElementById('show-old-list-checkbox');
     const browserContentEl = document.getElementById('browser-content');
 
-    // Mobile landscape auto-hide top bar: only visible when scrolled to the very top
     const mobileLandscapeQuery = window.matchMedia('(pointer: coarse) and (hover: none) and (orientation: landscape)');
 
     function updateTopBarVisibility() {
@@ -1601,7 +1154,6 @@
       }
     }
 
-    // Load YouTube IFrame Player API
     const tag = document.createElement('script');
     tag.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(tag);
@@ -1645,7 +1197,6 @@
       });
     };
 
-    // Fullscreen helpers (desktop)
     function getFullscreenElement() {
       return document.fullscreenElement || document.webkitFullscreenElement || null;
     }
